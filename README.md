@@ -1,35 +1,54 @@
 # define-before-use：先定义，后使用
 
-## 术语（先读）
+一个让 AI 在写作和审查文本时管好术语的技能：多个领域都懂的词直接用，只在窄领域使用的词先给定义和出处，业界没有的词先写出明确定义。本 README 也遵守这条规则。
 
-本 README 遵守它所发布的规则：每个术语先定义、后使用，并给出处。下表出处均于 2026-12-01 打开原文核对；中文译文为本仓库所译，不是官方译文。
+## 术语
+
+下面这些词只在 AI 编程工具这一较窄领域中使用，所以先给定义和出处。出处均于 2026-12-01 打开原文核对；中文译文为本仓库所译，不是官方译文。
 
 | 术语 | 定义 | 出处 |
 | --- | --- | --- |
-| 概念 | “unit of knowledge created by a unique combination of characteristics”，即由特征的唯一组合构成的知识单元 | ISO 1087:2019，3.2.7 |
-| 定义 | “representation of a concept by an expression that describes it and differentiates it from related concepts”，即用一个表述来表示某个概念，这个表述描述该概念，并把它与相关概念区分开 | ISO 1087:2019，3.3.1 |
-| 术语 | 指称某一专业领域中某个概念的词或短语，包括缩写和作者自己起的名称 | 本仓库定义 |
-| 出处 | 让读者能找到某个定义原文的来源说明，写到条款号、章节号或页码 | 本仓库定义 |
 | 技能（skill） | “A skill is a directory containing, at minimum, a `SKILL.md` file”，即至少包含一个 `SKILL.md` 文件的目录 | [Agent Skills Specification](https://agentskills.io/specification)，“Directory structure”节 |
 | `SKILL.md` | 技能目录中的必需文件；“must contain YAML frontmatter followed by Markdown content”，即由 YAML 头部和其后的 Markdown 正文组成 | [Agent Skills Specification](https://agentskills.io/specification)，“SKILL.md format”节 |
 | Claude Code | Anthropic 的产品，从 `~/.claude/skills/<skill-name>/SKILL.md` 加载个人技能 | [Claude Code 文档：Skills](https://code.claude.com/docs/en/skills)，“Where skills live”节 |
 | Codex | OpenAI 的产品，从 `$HOME/.agents/skills` 加载用户级技能 | [Codex 文档：Skills](https://developers.openai.com/codex/skills)，“Where Codex loads local skills”节 |
 | `CLAUDE.md` | “markdown files that give Claude persistent instructions”，Claude Code 在每个会话开始时读取；用户级文件为 `~/.claude/CLAUDE.md` | [Claude Code 文档：Memory](https://code.claude.com/docs/en/memory) |
-| `AGENTS.md` | “A simple, open format for guiding coding agents”；Codex 的全局文件为 `~/.codex/AGENTS.md`，Codex 在开始任何工作前读取 | [agents.md](https://agents.md)；[Codex 文档：AGENTS.md](https://developers.openai.com/codex/guides/agents-md)，“Global scope” |
+| `AGENTS.md` | “A simple, open format for guiding coding agents”；Codex 的全局文件为 `~/.codex/AGENTS.md`，Codex 在开始任何工作前读取 | [agents.md](https://agents.md)；[Codex 文档：AGENTS.md](https://developers.openai.com/codex/guides/agents-md)，“Global scope”节 |
 
-## 这个技能做什么
+## 三级术语
 
-让 AI 写作或审查文本时守住两件事：
+本技能按术语在多少个专业领域中通用，把术语分为三级（本仓库定义）：
 
-1. **顺序**：读者未必认识的术语，定义必须出现在首次使用之前，或在首次使用的同一句内。“见第 3 节”“下文将定义”这类话、只给英文对应词、只举例子，都不算定义。
-2. **出处**：
-   - 业界已有定义的，照用业界定义，不改含义，并写明出处。多个定义冲突时，按“标准 > 官方文档 > 原始论文 > 权威教材”的优先级选一个。维基百科、博客、大模型输出只作线索，本身不算出处。
-   - 业界没有的，先写出标注“本文定义”的定义，再使用。起新名之前，先用中英文检索，确认业界没有现成名称。
-   - 没有在当前会话打开原文核对的出处，标【未核实】，不凭记忆补写条款号、页码、DOI。
+| 级别 | 是什么 | 怎么处理 |
+| --- | --- | --- |
+| 通用术语 | 有业界定义，并且在多个专业领域都按同一含义默认使用的术语，如 HTTPS、CPU、平均值 | 直接用，不写定义，不写出处 |
+| 窄领域术语 | 有业界定义，但只在一个或少数专业领域内使用的术语，如 W3C Navigation Timing 规范中的 duration | 首次使用前写出业界定义和出处；出处须打开原文核对过，否则标【未核实】 |
+| 自定义术语 | 业界没有可用定义，由作者自己起名或自己赋予含义的术语 | 先检索，确认业界没有现成名称；再在首次使用前写出标注“本文定义”的定义 |
 
-它有两个工作流：**写**（先建术语台账，逐行检查“定义在前、出处非空”）和**审 / 改**（按七类问题列出违规表）。完整规则见 [`skills/define-before-use/SKILL.md`](skills/define-before-use/SKILL.md)。该文件第 0 节先定义它自己用到的全部术语，每一条只用到前面已定义的词。
+拿不准属于通用术语还是窄领域术语时，按窄领域术语处理。
+
+## 其他规则
+
+- 定义写在首次使用之前，或在首次使用的同一句内。“见第 3 节”“下文将定义”、只给英文对应词、只举例子，都不算定义。
+- 窄领域术语照用业界定义，不改含义。多个定义冲突时，按“标准 > 官方文档 > 原始论文 > 权威教材”的优先级选一个。维基百科、博客、大模型输出只作线索，本身不算出处。
+- 不凭记忆补写条款号、页码、DOI。
+- 改写结果可以直接使用，不留“［请填写……］”这类空位：查不到的内容，改成不依赖它的说法，并在正文之外说明缺什么。
+
+技能有两个工作流：**写**（先列出全部术语并定级，写完逐个复核）和**审 / 改**（按九类问题列出违规表，再给出改后版本）。完整规则见 [`skills/define-before-use/SKILL.md`](skills/define-before-use/SKILL.md)。
 
 这是一个独立技能，不依赖其他任何技能。
+
+## 示例
+
+原句：
+
+> 用 HTTPS 打开首页和帮助页，分别用时 1.3 秒和 1.8 秒，满足双页两秒达标。
+
+问题：“打开用时”没说从哪一刻量到哪一刻；“双页两秒达标”是自己起的名称，没有定义，而且可以理解为“每页各不超过 2 秒”（达标），也可以理解为“两页合计不超过 2 秒”（不达标）。HTTPS 是通用术语，不用处理。
+
+改后：
+
+> 页面加载用时，指 W3C Navigation Timing Level 2 第 3.1 节定义的 duration，即从浏览器开始打开该页面，到页面加载完成事件处理完毕为止的时间。用 HTTPS 访问首页和帮助页，页面加载用时分别为 1.3 秒和 1.8 秒，每页都不超过 2 秒。
 
 ## 安装
 
@@ -54,11 +73,12 @@ cp -r define-before-use/skills/define-before-use ~/.agents/skills/
 ```markdown
 ## 术语规则（每次都生效）
 
-所有回复和文档都遵守 skill `define-before-use`（~/.claude/skills/define-before-use/SKILL.md）：
+所有回复和文档都遵守 skill `define-before-use`（~/.claude/skills/define-before-use/SKILL.md），按术语的通用程度分三级处理：
 
-- 新术语先定义、后使用：定义出现在首次使用之前，或在首次使用的同一句内。
-- 每个术语都有出处：业界已有的，按业界定义并写明出处；业界没有的，先给出标注“本文定义”的定义，再使用。
-- 出处原文未在当前会话中打开核对的，标【未核实】；不凭记忆补写条款号、页码、DOI。
+- 通用术语（有业界定义，并在多个领域都按同一含义默认使用，如 HTTPS、CPU）：直接用，不写定义和出处。
+- 窄领域术语（有业界定义，但只在一个或少数领域使用）：首次使用前写出业界定义和出处；出处须在当前会话打开原文核对，否则标【未核实】，不凭记忆补写条款号、页码、DOI。
+- 自定义术语（业界没有）：首次使用前写出标注“本文定义”的定义。
+- 拿不准是通用还是窄领域时，按窄领域处理。改写结果不留空位让用户填写：查不到的内容，改成不依赖它的说法，并在正文之外说明缺什么。
 
 写文档、写 skill、审查已有文本之前，先调用该 skill，读取完整规则与工作流。
 ```
@@ -73,4 +93,4 @@ cp -r define-before-use/skills/define-before-use ~/.agents/skills/
 
 ## English summary
 
-`define-before-use` is a standalone agent skill (a directory with a `SKILL.md` file, per the [Agent Skills Specification](https://agentskills.io/specification)) for Claude Code and Codex. It makes the agent (1) define every term the reader may not know before its first use, and (2) give every term a source: the industry definition with a precise citation, or an explicitly labelled own definition when no industry definition exists. Sources not opened in the current session must be marked as unverified. The skill text is in Chinese. Licensed under MIT; quoted ISO definitions remain © ISO.
+`define-before-use` is a standalone agent skill (a directory with a `SKILL.md` file, per the [Agent Skills Specification](https://agentskills.io/specification)) for Claude Code and Codex. It sorts terms into three tiers: terms used across many fields are used as-is, with no definition or citation; narrow-field terms get their industry definition and a precise, verified citation before first use; terms with no industry definition get an explicitly labelled own definition before first use. Rewritten text must be usable as delivered, with no fill-in-the-blank placeholders. The skill text is in Chinese. Licensed under MIT; quoted ISO definitions remain © ISO.
