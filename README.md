@@ -1,6 +1,6 @@
 # define-before-use：先定义，后使用
 
-一个让 AI 在写作和审查文本时管好术语的技能：多个领域都懂的词直接用，只在窄领域使用的词先给定义和出处，业界没有的词先写出明确定义。本 README 也遵守这条规则。
+一个让 AI 在写作和审查文本时管好术语的技能：多个领域都懂的词、读者本行的基础词直接用，其他业界术语先给定义和出处，业界没有的词先写出明确定义，论文和产品等名字首次出现时援引原文。本 README 也遵守这条规则。
 
 ## 术语
 
@@ -17,15 +17,19 @@
 
 ## 三级术语
 
-本技能按术语在多少个专业领域中通用，把术语分为三级（本仓库定义）：
+本技能把术语分为三级（本仓库定义）：
 
 | 级别 | 是什么 | 怎么处理 |
 | --- | --- | --- |
-| 通用术语 | 有业界定义，并且在多个专业领域都按同一含义默认使用的术语，如 HTTPS、CPU、平均值 | 直接用，不写定义，不写出处 |
-| 窄领域术语 | 有业界定义，但只在一个或少数专业领域内使用的术语，如 W3C Navigation Timing 规范中的 duration | 首次使用前写出业界定义和出处；出处须打开原文核对过，否则标【未核实】 |
+| 通用术语 | 有业界定义，并且在多个专业领域都按同一含义默认使用的术语，如 HTTPS、CPU、平均值；或者能确定目标读者（文本写给谁看）时，读者所在领域的综述或入门教材中不加解释直接使用的术语，如写给量子纠错研究者时的“码距” | 直接用，不写定义，不写出处 |
+| 窄领域术语 | 有业界定义，但不属于上一级的术语，如 W3C Navigation Timing 规范中的 duration；又如写给量子纠错研究者时，从机器学习借来的 early-exit | 首次使用前写出业界定义和出处；出处须打开原文核对过，否则标【未核实】 |
 | 自定义术语 | 业界没有可用定义，由作者自己起名或自己赋予含义的术语 | 先检索，确认业界没有现成名称；再在首次使用前写出标注“本文定义”的定义 |
 
 拿不准属于通用术语还是窄领域术语时，按窄领域术语处理。
+
+## 专有名称
+
+专有名称指某篇论文、某个产品、某个算法或系统、某个机构的名字（本仓库据 ISO 1087:2019 第 3.2.8 条“个体概念”定义）。它不按术语分级，不写定义；正文首次出现时援引原文，上下文看不出它是什么时补一个类别词，例如“Relay-BP 译码器（Müller 等，2025，arXiv:2506.01779）”。摘要中可以不援引。
 
 ## 其他规则
 
@@ -34,7 +38,7 @@
 - 不凭记忆补写条款号、页码、DOI。
 - 改写结果可以直接使用，不留“［请填写……］”这类空位：查不到的内容，改成不依赖它的说法，并在正文之外说明缺什么。
 
-技能有两个工作流：**写**（先列出全部术语并定级，写完逐个复核）和**审 / 改**（按九类问题列出违规表，再给出改后版本）。完整规则见 [`skills/define-before-use/SKILL.md`](skills/define-before-use/SKILL.md)。
+技能有两个工作流：**写**（先列出全部术语并定级，写完逐个复核）和**审 / 改**（按十类问题列出违规表，再给出改后版本）。完整规则见 [`skills/define-before-use/SKILL.md`](skills/define-before-use/SKILL.md)。
 
 这是一个独立技能，不依赖其他任何技能。
 
@@ -73,11 +77,12 @@ cp -r define-before-use/skills/define-before-use ~/.agents/skills/
 ```markdown
 ## 术语规则（每次都生效）
 
-所有回复和文档都遵守 skill `define-before-use`（~/.claude/skills/define-before-use/SKILL.md），按术语的通用程度分三级处理：
+所有回复和文档都遵守 skill `define-before-use`（~/.claude/skills/define-before-use/SKILL.md），按术语的通用程度和读者所在领域分三级处理：
 
-- 通用术语（有业界定义，并在多个领域都按同一含义默认使用，如 HTTPS、CPU）：直接用，不写定义和出处。
-- 窄领域术语（有业界定义，但只在一个或少数领域使用）：首次使用前写出业界定义和出处；出处须在当前会话打开原文核对，否则标【未核实】，不凭记忆补写条款号、页码、DOI。
+- 通用术语（有业界定义，并在多个领域都按同一含义默认使用，如 HTTPS、CPU；或目标读者所在领域的基础术语）：直接用，不写定义和出处。
+- 窄领域术语（有业界定义，但不属于上一类）：首次使用前写出业界定义和出处；出处须在当前会话打开原文核对，否则标【未核实】，不凭记忆补写条款号、页码、DOI。
 - 自定义术语（业界没有）：首次使用前写出标注“本文定义”的定义。
+- 专有名称（论文、产品、算法、机构的名字）：不写定义，正文首次出现时援引原文（论文写作者、年份、arXiv 编号或 DOI）。
 - 拿不准是通用还是窄领域时，按窄领域处理。改写结果不留空位让用户填写：查不到的内容，改成不依赖它的说法，并在正文之外说明缺什么。
 
 写文档、写 skill、审查已有文本之前，先调用该 skill，读取完整规则与工作流。
@@ -93,4 +98,4 @@ cp -r define-before-use/skills/define-before-use ~/.agents/skills/
 
 ## English summary
 
-`define-before-use` is a standalone agent skill (a directory with a `SKILL.md` file, per the [Agent Skills Specification](https://agentskills.io/specification)) for Claude Code and Codex. It sorts terms into three tiers: terms used across many fields are used as-is, with no definition or citation; narrow-field terms get their industry definition and a precise, verified citation before first use; terms with no industry definition get an explicitly labelled own definition before first use. Rewritten text must be usable as delivered, with no fill-in-the-blank placeholders. The skill text is in Chinese. Licensed under MIT; quoted ISO definitions remain © ISO.
+`define-before-use` is a standalone agent skill (a directory with a `SKILL.md` file, per the [Agent Skills Specification](https://agentskills.io/specification)) for Claude Code and Codex. It sorts terms into three tiers: terms used across many fields, and basic terms of the target reader's own field, are used as-is, with no definition or citation; other industry terms get their industry definition and a precise, verified citation before first use; terms with no industry definition get an explicitly labelled own definition before first use. Proper names (papers, products, algorithms, organisations) are not defined but cited at first mention in the body. Rewritten text must be usable as delivered, with no fill-in-the-blank placeholders. The skill text is in Chinese. Licensed under MIT; quoted ISO definitions remain © ISO.
